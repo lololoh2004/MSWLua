@@ -61,3 +61,7 @@ funcCall& funcCall::push(std::string_view val){
     return *this;
 }
 
+funcCall& funcCall::push(const char* val) {
+    return push(val ? std::string_view(val) : std::string_view{});
+}
+

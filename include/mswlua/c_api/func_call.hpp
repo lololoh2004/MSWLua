@@ -20,6 +20,7 @@ public:
     funcCall& push(float  val);
     funcCall& push(double val);
     funcCall& push(std::string_view val);
+    funcCall& push(const char* val);
 
     // RUN
     funcCall& runFunc();
