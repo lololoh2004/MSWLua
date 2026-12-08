@@ -7,7 +7,7 @@ extern "C"{
 }
 
 
-funcCall::funcCall(lua_State* L, std::string_view tablePath){
+void funcCall::init(lua_State* L, std::string_view tablePath){
     if (L == nullptr) return;
     m_L = L;
 
@@ -15,7 +15,6 @@ funcCall::funcCall(lua_State* L, std::string_view tablePath){
     m_isValid = true;
 
     m_funcRef = luaL_ref(L, LUA_REGISTRYINDEX);
-    m_oldTop  = lua_gettop(L);
 }
 
 void funcCall::clearStack(){

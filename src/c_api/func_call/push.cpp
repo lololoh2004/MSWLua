@@ -6,7 +6,6 @@ extern "C"{
 
 void funcCall::_beforePush(){
     if (m_nargs > 0) return;
-    clearStack();
     m_oldTop = lua_gettop(m_L);
     lua_rawgeti(m_L, LUA_REGISTRYINDEX, m_funcRef);
 }

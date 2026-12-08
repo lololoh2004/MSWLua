@@ -9,7 +9,9 @@ struct lua_State;
 
 class funcCall{
 public:
-    funcCall(lua_State* L, std::string_view tablePath);
+    funcCall(lua_State* L, std::string_view tablePath) { init(L, tablePath); }
+    funcCall() = default;
+    void init(lua_State* L, std::string_view tablePath);
     ~funcCall() { clearStack(); clearRef(); }
 
     // PUSHERS
