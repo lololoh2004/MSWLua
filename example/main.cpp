@@ -45,11 +45,11 @@ void mvLine(int i = 1){
 
 // Functions from examples
 EXPORT_MACRO void debug_mangled_func(){
-    printf(COLOR_CYAN "[LUA_SCRIPT] : MANGLE IS OOOOVER\n" COLOR_DEFLT);
+    printf(COLOR_CYAN "[LUA_SCRIPT] MANGLE IS OOOOVER\n" COLOR_DEFLT);
 }
 
 void debug_func(int intVal){
-    printf(COLOR_CYAN "[LUA_SCRIPT] : %i\n" COLOR_DEFLT, intVal);
+    printf(COLOR_CYAN "[LUA_SCRIPT] %i\n" COLOR_DEFLT, intVal);
 }
 
 // Main
@@ -68,7 +68,7 @@ int main(){
 
 
     mvLine(2);
-    printf(COLOR_GREEN "[MAIN_CXX] : REG ( funcs & structs ) TEST\n" COLOR_DEFLT);
+    printf(COLOR_GREEN "[MAIN_CXX] REG ( funcs & structs ) TEST\n" COLOR_DEFLT);
 
     structBuilder structBind;
     structBind
@@ -122,7 +122,7 @@ int main(){
 
 
     mvLine();
-    printf(COLOR_GREEN "[MAIN_CXX] : DO & CALL TEST\n" COLOR_DEFLT);
+    printf(COLOR_GREEN "[MAIN_CXX] DO & CALL TEST\n" COLOR_DEFLT);
 
     std::ifstream file("./example/lua/autorun.lua");
     std::string scriptCode((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
@@ -136,7 +136,7 @@ int main(){
 
 
     mvLine();
-    printf(COLOR_GREEN "[MAIN_CXX] : REG ( values & defines ) TEST\n" COLOR_DEFLT);
+    printf(COLOR_GREEN "[MAIN_CXX] REG ( values & defines ) TEST\n" COLOR_DEFLT);
 
     setValDef(state, PI);
     setVal(state, 24, "debug.num.real_num");

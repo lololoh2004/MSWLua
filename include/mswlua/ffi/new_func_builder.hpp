@@ -10,14 +10,14 @@ public:
     strSizeView();
 
     strSizeView(size_t offset, size_t len)
-     : offset(offset), len(len) {}
+     : m_offset(offset), len(len) {}
 
     [[nodiscard]] std::string_view toStrView(const std::string& strPool) const{
         if (len == 0) return {};
-        return { strPool.data() + offset, len };
+        return { strPool.data() + m_offset, len };
     }
 private:
-    size_t offset, len;
+    size_t m_offset, len;
 };
 
 enum funcMangling{

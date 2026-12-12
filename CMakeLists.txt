@@ -53,6 +53,10 @@ add_library(MSWLua_lib STATIC
         src/c_api/func_call/run.cpp
         src/c_api/func_call/get.cpp
         include/mswlua/common/incorrect_val_log.hpp
+        include/mswlua/DEBUG/func_reg/main.hpp
+        include/mswlua/DEBUG/func_reg/common.hpp
+        src/DEBUG/func_reg/gen_func_meta.cpp
+        include/mswlua/DEBUG/func_reg/gen_func_meta.hpp
 )
 
 target_include_directories(MSWLua_lib
