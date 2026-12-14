@@ -4,6 +4,12 @@
 #include <string_view>
 #include <vector>
 
+#if defined(__GNUC__) || defined(__clang__)
+    #define FN_TO_PTR(fn) (__extension__ reinterpret_cast<void*>(fn))
+#else
+    #define FN_TO_PTR(fn) reinterpret_cast<void*>(fn)
+#endif
+
 
 struct strSizeView{
 public:
@@ -23,9 +29,11 @@ private:
     size_t m_offset, m_len;
 };
 
+
 enum funcMangleStd{
-    MANGLE_STD_C = 0,
+    NO_MANGLE_STD_C = 0,
     MANGLE_GNU_CXX,
+    MANGLE_MSVC_CXX,
 };
 enum funcRegMethod{
     REG_BY_FFI_CDEF = 0,
@@ -37,24 +45,19 @@ struct funcArg{
     strSizeView name;
 };
 
-struct cFuncMeta{
+struct funcCtxMeta{
+    strSizeView   cxxNamespace;
+    funcMangleStd cxxMangleType = NO_MANGLE_STD_C;
+    strSizeView   luaPath;
+    strSizeView   callConv;
+    funcRegMethod regMethod = REG_BY_FFI_CDEF;
+};
+
+struct funcBaseMeta{
+    // uintptr_t   cPtr;
+    void*       cPtr = nullptr;
     strSizeView cName;
-    strSizeView callConv;
+    strSizeView luaName;
     strSizeView ret;
     std::vector<funcArg> args;
-};
-struct cxxFuncMeta{
-    strSizeView   cxxNamespace;
-    funcMangleStd mangleType = MANGLE_STD_C;
-};
-struct luaFuncMeta{
-    strSizeView luaPath;
-};
-
-struct funcMeta{
-    cFuncMeta   cMeta;
-    cxxFuncMeta cxxMeta;
-    luaFuncMeta luaMeta;
-
-    funcRegMethod regMethod = REG_BY_FFI_CDEF;
 };
