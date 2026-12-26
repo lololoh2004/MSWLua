@@ -1,11 +1,11 @@
-#include "mswlua/c_api/path_funcs.hpp"
+#include "mwlua/lua_extension/path_funcs.hpp"
 extern "C"{
 #include "lua.h"
 }
 #include <string>
 
 
-void createPath(lua_State* L, std::string_view tablePath){
+void luaW_newpath(lua_State* L, std::string_view tablePath){
     if (!L) return;
     // Small QoL addition
     if (tablePath.back() == '.')

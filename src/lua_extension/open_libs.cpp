@@ -1,4 +1,4 @@
-#include "mswlua/c_api/open_libs.hpp"
+#include "../../include/mwlua/lua_extension/open_libs.hpp"
 extern "C"{
 #include "lua.h"
 #include "lualib.h"
@@ -25,7 +25,7 @@ void openLibs(lua_State* L){
     luaL_openlibs(L);
 }
 
-void openLibs(lua_State* L, unsigned int flags){
+void luaW_openLibs(lua_State* L, unsigned int flags){
     if (flags & AllLuaLibs){
         luaL_openlibs(L);
         return;

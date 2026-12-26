@@ -1,4 +1,4 @@
-#include "mswlua/c_api/path_funcs.hpp"
+#include "mwlua/lua_extension/path_funcs.hpp"
 
 extern "C"{
 #include "lua.h"
@@ -7,7 +7,7 @@ extern "C"{
 #include <string>
 
 
-void pushByPath(lua_State* L, std::string_view tablePath){
+void luaW_getpath(lua_State* L, std::string_view tablePath){
     // If one of the args. is null
     if (L == nullptr)      return;
     if (tablePath.empty()) { lua_pushnil(L); return; }
@@ -52,9 +52,9 @@ void pushByPath(lua_State* L, std::string_view tablePath){
 }
 
 
-bool tryPushByPath(lua_State* L, std::string_view tablePath){
+bool luaW_getpathtype(lua_State* L, std::string_view tablePath){
     if (L == nullptr) return false;
-    pushByPath(L, tablePath);
+    luaW_getpath(L, tablePath);
     if (lua_isnil(L, -1)){
         lua_pop(L, 1);
         return false;
@@ -62,10 +62,10 @@ bool tryPushByPath(lua_State* L, std::string_view tablePath){
     return true;
 }
 
-bool pushByPathAndCheck(lua_State* L, std::string_view tablePath, int luaT){
+bool luaW_trygetpath(lua_State* L, std::string_view tablePath, int luaTypeDefine){
     if (L == nullptr) return false;
-    pushByPath(L, tablePath);
-    if (lua_type(L, -1) != luaT) {
+    luaW_getpath(L, tablePath);
+    if (lua_type(L, -1) != luaTypeDefine) {
         lua_pop(L, 1);
         return false;
     }

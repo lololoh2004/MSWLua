@@ -1,5 +1,6 @@
 #pragma once
 
+#include "mwlua/common/defines.hpp"
 
 struct lua_State;
 
@@ -17,5 +18,4 @@ enum luaLibEnum : unsigned int {
     AllLuaLibs    = 0xFFFFFFFF
 };
 
-void openLibs(lua_State* L);
-void openLibs(lua_State* L, unsigned int flags);
+MWLUA_API void luaW_openLibs(lua_State* L, unsigned int flags = AllLuaLibs);
