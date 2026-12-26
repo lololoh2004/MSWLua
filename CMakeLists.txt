@@ -29,6 +29,9 @@ add_library(MWLUA_LIB STATIC
         src/lua_extension/str_funcs.cpp
         include/mwlua/c_api/do_str.h
         include/mwlua/c_api/lua_stack_guard.hpp
+        src/c_api/do_str.cpp
+        include/mwlua/lua_extension/stack_info.hpp
+        src/lua_extension/stack_info.cpp
 )
 add_library(MWSHARED_LIB
         include/mwshared/defines.hpp
