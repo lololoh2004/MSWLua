@@ -32,6 +32,11 @@ add_library(MWLUA_LIB STATIC
         src/c_api/do_str.cpp
         include/mwlua/lua_extension/stack_info.hpp
         src/lua_extension/stack_info.cpp
+        include/mwlua/ffi/func_builder.h
+        include/mwshared/string_slice.hpp
+        include/mwshared/meta_struct.hpp
+        include/mwshared/container_cut.hpp
+        include/mwshared/str_vector_slice.hpp
 )
 add_library(MWSHARED_LIB
         include/mwshared/defines.hpp
