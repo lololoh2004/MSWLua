@@ -8,8 +8,6 @@ cmake_install.cmake
 lib/luajit2/dynasm/
 lib/luajit2/src/
 
-lib/LoUtils
-
 *.dll
 *.so
 *.so.2

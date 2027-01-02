@@ -4,7 +4,7 @@
 #include <span>
 
 #include "container_cut.hpp"
-#include "string_slice.hpp"
+#include "mwshared/string_slice.hpp"
 
 
 struct strVecSlice{
@@ -27,11 +27,24 @@ struct strVecSlice{
         cut.len++;
         elemPool.push_back(slicePair);
     }
+    [[nodiscard]]
+    int getOffset() const{
+        return cut.offset;
+    }
+    [[nodiscard]]
+    int getLen() const{
+        return cut.len;
+    }
+    [[nodiscard]]
+    bool empty() const noexcept{
+        return cut.empty();
+    }
 
     [[nodiscard]] constexpr
     std::span<const strSlicePair> operator()(const std::vector<strSlicePair>& elemPool) const noexcept {
         return getSpan(elemPool);
     }
+
 private:
     containerCut cut;
 };

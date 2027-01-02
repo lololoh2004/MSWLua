@@ -25,6 +25,10 @@ struct strSlice {
             : strPool.substr(cut.offset, cut.len);
     }
     void pushStr(std::string& strPool, std::string_view str){
+        if (str.empty()) {
+            cut = { 0, 0 };
+            return;
+        }
         cut.offset = static_cast<int>(strPool.size());
         cut.len    = static_cast<int>(str.size());
         strPool.append(str);
